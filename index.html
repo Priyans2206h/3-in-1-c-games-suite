@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-in-1 Retro Game Suite in C | Karnavati University</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-badge">C99</span>
+        <span class="brand-title">Retro Game Suite</span>
+      </div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#terminal">Terminal Arcade</a>
+        <a href="#code">Source Code</a>
+        <a href="#presentation">Presentation</a>
+        <a href="https://github.com/Priyans2206h/3-in-1-c-games-suite" target="_blank" class="github-btn">
+          <svg height="18" viewBox="0 0 16 16" width="18" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+          </svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="about">
+    <div class="hero-content">
+      <div class="university-pill">Unitedworld Institute of Technology (UIT) | Karnavati University</div>
+      <h1>3-in-1 Classic Games Suite</h1>
+      <p class="subtitle">A full-fledged retro console arcade built purely in <strong>C (C99)</strong>. Play Tic-Tac-Toe with AI bot, Snake & Ladder on a 100-tile grid, and 4-Player Mini Ludo right inside an authentic terminal web simulator.</p>
+      
+      <div class="hero-actions">
+        <a href="#terminal" class="btn btn-primary">🎮 Play in Terminal</a>
+        <a href="3_in_1_Games_C_Project_Presentation.pptx" download class="btn btn-secondary">📊 Download PPTX Presentation</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-val">3</span>
+          <span class="stat-label">Classic Games</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val">100%</span>
+          <span class="stat-label">Standard C (C99)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val">0</span>
+          <span class="stat-label">Dependencies</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val">GCC / Clang</span>
+          <span class="stat-label">Makefile Built</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Terminal Section -->
+  <section class="terminal-section" id="terminal">
+    <div class="section-header">
+      <h2>Interactive Web Terminal Emulator</h2>
+      <p>Simulating the exact C runtime console execution with ANSI colors, input streams, and AI bot algorithms.</p>
+    </div>
+
+    <div class="terminal-window">
+      <div class="terminal-titlebar">
+        <div class="window-buttons">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="terminal-title">priyansh@uit-arcade: ~/Desktop/Mini project/game_suite</div>
+        <div class="terminal-actions">
+          <button id="btn-restart" class="term-tool-btn" title="Restart App">🔄 Restart</button>
+        </div>
+      </div>
+
+      <div class="terminal-body" id="term-body">
+        <pre id="term-output"></pre>
+        <div class="term-input-line">
+          <span class="term-prompt">&gt;</span>
+          <input type="text" id="term-input" autocomplete="off" autofocus placeholder="Type choice and press Enter...">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games Overview Grid -->
+  <section class="games-section">
+    <div class="section-header">
+      <h2>The Games in This Suite</h2>
+      <p>Modularized C components demonstrating data structures, control flow, and game theory.</p>
+    </div>
+
+    <div class="games-grid">
+      <div class="game-card">
+        <div class="game-icon">❌⭕</div>
+        <h3>Tic-Tac-Toe (X & O)</h3>
+        <p>Classic 3×3 strategy board game featuring 2-player local PvP or single-player vs AI Bot with strategic win/block heuristic decision-making.</p>
+        <ul class="feature-list">
+          <li>Heuristic AI decision tree</li>
+          <li>Occupied cell validation</li>
+          <li>All 8-way win conditions</li>
+        </ul>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🐍🪜</div>
+        <h3>Snake & Ladder</h3>
+        <p>Full 100-square boustrophedon zigzag grid for 2 to 4 players. Features real-time token tracking, ladders, snakes, and bonus turn on roll of 6.</p>
+        <ul class="feature-list">
+          <li>100-tile visual zigzag grid</li>
+          <li>8 Ladders & 8 Snakes (LUT)</li>
+          <li>Exact 100 finish rule</li>
+        </ul>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🏆</div>
+        <h3>Mini Ludo</h3>
+        <p>Competitive race game supporting 2 to 4 players. Includes home yard/base, active track, token capture mechanics, and home stretch.</p>
+        <ul class="feature-list">
+          <li>28-cell track with home stretch</li>
+          <li>Competitive token captures</li>
+          <li>Roll 6 to exit Base + extra roll</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Presentation Showcase -->
+  <section class="presentation-section" id="presentation">
+    <div class="section-header">
+      <h2>Project Presentation</h2>
+      <p>Prepared for the <em>Programming for Problem Solving</em> course at Karnavati University (UIT).</p>
+    </div>
+
+    <div class="presentation-card">
+      <div class="pres-info">
+        <h3>Academic Presentation Details</h3>
+        <p>Features Karnavati University & NAAC A+ official title slide, system architecture, game logic, testing matrices, and future roadmap.</p>
+        <div class="pres-meta">
+          <span><strong>Course:</strong> Programming for Problem Solving</span>
+          <span><strong>Faculty:</strong> Miki Patel</span>
+          <span><strong>Author:</strong> Priyansh Patel</span>
+          <span><strong>Format:</strong> Microsoft PowerPoint (.pptx)</span>
+        </div>
+        <a href="3_in_1_Games_C_Project_Presentation.pptx" download class="btn btn-primary">📥 Download Presentation (.pptx)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>© 2026 Priyansh Patel • Unitedworld Institute of Technology (UIT) | Karnavati University</p>
+      <p>Crafted with pure C (C99 standard). Deployed seamlessly to Vercel.</p>
+    </div>
+  </footer>
+
+  <script src="terminal.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Build artifacts
+*.o
+game_suite
+.DS_Store
+
+# Scratch and temp files
+scratch/
+extracted_logo.png
+template_file
