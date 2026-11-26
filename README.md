@@ -1,9 +1,8 @@
-# 🎮 3-in-1 Retro Game Suite in C
+# 🎮 2-in-1 Retro Game Suite in C
 
-A complete, full-fledged retro console arcade built purely in standard **C (C99)** featuring three classic games:
+A complete console arcade built purely in standard **C (C99)** featuring two classic games:
 1. **Tic-Tac-Toe (X & O Game)** with Single Player AI Bot and 2-Player Local PvP
 2. **Snake & Ladder** on a full 100-tile boustrophedon zigzag grid for 2–4 players
-3. **Mini Ludo** with yards, 28-cell main track, home stretches, and token capture rules
 
 > **Academic Project:** Programming for Problem Solving  
 > **Institution:** Unitedworld Institute of Technology (UIT) | Karnavati University  
@@ -29,10 +28,8 @@ You can play the games live directly in your browser on the interactive terminal
 ├── tictactoe.c      # 3x3 grid logic, win/draw detection, AI bot
 ├── snakeladder.h    # Snake & Ladder header
 ├── snakeladder.c    # 100-square grid rendering, ladders/snakes LUT
-├── ludo.h           # Mini Ludo header
-├── ludo.c           # Yard activation, token state machine, captures, home stretch
 ├── Makefile         # Automated build pipeline for GCC/Clang
-├── 3_in_1_Games_C_Project_Presentation.pptx # Official PPTX presentation with KU/NAAC A+ template
+├── 2_in_1_Games_C_Project_Presentation.pptx # Official PPTX presentation with KU/NAAC A+ template
 ├── index.html       # Web showcase & interactive terminal emulator
 ├── style.css        # Modern responsive dark-mode styling
 ├── terminal.js      # Full JS terminal engine simulating C arcade
@@ -54,7 +51,7 @@ make
 
 Or compile manually with `gcc`:
 ```bash
-gcc -Wall -Wextra -std=c99 -O2 -o game_suite main.c common.c tictactoe.c snakeladder.c ludo.c
+gcc -Wall -Wextra -std=c99 -O2 -o game_suite main.c common.c tictactoe.c snakeladder.c
 ```
 
 ### Run Native Game

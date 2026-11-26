@@ -4,7 +4,6 @@
   const restartBtn = document.getElementById('btn-restart');
   const termBody = document.getElementById('term-body');
 
-  let state = 'MAIN_MENU';
   let inputResolver = null;
 
   function scrollToBottom() {
@@ -363,236 +362,27 @@
     await waitForEnter();
   }
 
-  // --- LUDO ENGINE ---
-  async function runLudo() {
-    clearTerm();
-    appendText('========================================\n');
-    appendText('              MINI LUDO                \n');
-    appendText('========================================\n\n');
-    appendText('Rules:\n');
-    appendText('- Roll a 6 to bring a token out of Base to Start.\n');
-    appendText('- Roll 6 awards an extra roll!\n');
-    appendText('- Complete 28 track steps + 4 home stretch steps to finish a token.\n');
-    appendText("- Landing on an opponent's token sends it back to Base!\n");
-    appendText('- First player to get both tokens to HOME wins!\n\n');
-
-    const numPlayers = await getIntInput('Enter number of players (2 to 4): ', 2, 4);
-    appendText('\nChoose game setup:\n');
-    appendText('1. All Human Players\n');
-    appendText('2. 1 Human vs Computer Bots\n');
-    const setup = await getIntInput('Enter choice (1-2): ', 1, 2);
-
-    const symbols = ['R', 'B', 'G', 'Y'];
-    const offsets = [0, 7, 14, 21];
-    const TRACK_LEN = 28;
-    const HOME_STRETCH = 4;
-    const TOTAL_STEPS = TRACK_LEN + HOME_STRETCH;
-
-    const players = [];
-    for (let i = 0; i < numPlayers; i++) {
-      let name = `Player ${i + 1}`;
-      let isBot = false;
-      if (setup === 2 && i > 0) {
-        name = `Bot ${i}`;
-        isBot = true;
-      } else {
-        appendText(`Enter name for Player ${i + 1} (${symbols[i]}): `);
-        const entered = (await askInput()).trim();
-        if (entered) name = entered;
-      }
-      players.push({
-        name,
-        isBot,
-        symbol: symbols[i],
-        offset: offsets[i],
-        tokens: [-1, -1] // -1 = Base, 0..27 = track, 28..31 = stretch, 32 = HOME
-      });
-    }
-
-    function getGlobalCoord(st, offset) {
-      if (st < 0 || st >= TRACK_LEN) return -1;
-      return (offset + st) % TRACK_LEN;
-    }
-
-    function printLudoBoard() {
-      let s = '\n====================== MINI LUDO BOARD ======================\n';
-      players.forEach(p => {
-        s += `${p.name} (${p.symbol}): `;
-        p.tokens.forEach((st, idx) => {
-          s += `[Token ${idx + 1}: `;
-          if (st === -1) s += 'In Base]';
-          else if (st === TOTAL_STEPS) s += 'FINISHED ★]';
-          else if (st >= TRACK_LEN) s += `Home Stretch ${st - TRACK_LEN + 1}/4]`;
-          else s += `Cell ${getGlobalCoord(st, p.offset)} (step ${st + 1}/${TOTAL_STEPS})]`;
-          s += '  ';
-        });
-        s += '\n';
-      });
-
-      s += `\nMain Track [Cells 0 to ${TRACK_LEN - 1}] (Starts marked with *):\n+`;
-      for (let i = 0; i < TRACK_LEN; i++) s += '----+';
-      s += '\n|';
-      for (let i = 0; i < TRACK_LEN; i++) {
-        let isStart = players.some(p => p.offset === i);
-        let cellOccupants = '';
-        players.forEach(p => {
-          p.tokens.forEach((st, tidx) => {
-            if (st >= 0 && st < TRACK_LEN && getGlobalCoord(st, p.offset) === i) {
-              cellOccupants += `${p.symbol}${tidx + 1}`;
-            }
-          });
-        });
-
-        if (cellOccupants) {
-          s += `${cellOccupants.padEnd(4, ' ').substring(0, 4)}|`;
-        } else if (isStart) {
-          s += ' *  |';
-        } else {
-          s += ` ${i < 10 ? '0' + i : i} |`;
-        }
-      }
-      s += '\n+';
-      for (let i = 0; i < TRACK_LEN; i++) s += '----+';
-      s += '\n=============================================================\n';
-      return s;
-    }
-
-    let turn = 0;
-    let winner = null;
-
-    while (!winner) {
-      clearTerm();
-      appendText(printLudoBoard());
-
-      const curIdx = turn % numPlayers;
-      const cur = players[curIdx];
-      appendText(`${cur.name}'s turn (${cur.symbol})!\n`);
-
-      if (!cur.isBot) {
-        appendText('Press Enter to roll the dice...');
-        await askInput('Press Enter to roll...');
-      } else {
-        appendText('Bot is rolling...\n');
-      }
-
-      const dice = rollDice();
-      appendText(`🎲 You rolled a ${dice}!\n\n`);
-
-      const playable = [false, false];
-      let playableCount = 0;
-
-      cur.tokens.forEach((st, idx) => {
-        if (st === -1) {
-          if (dice === 6) { playable[idx] = true; playableCount++; }
-        } else if (st < TOTAL_STEPS) {
-          if (st + dice <= TOTAL_STEPS) { playable[idx] = true; playableCount++; }
-        }
-      });
-
-      if (playableCount === 0) {
-        appendText(`No valid moves available with roll ${dice}!\n`);
-      } else {
-        let chosen = -1;
-        if (playableCount === 1) {
-          chosen = playable[0] ? 0 : 1;
-          appendText(`Automatically moving Token ${chosen + 1} (only valid move).\n`);
-        } else {
-          if (cur.isBot) {
-            chosen = (playable[0] && cur.tokens[0] === -1) ? 0 : (playable[1] && cur.tokens[1] === -1 ? 1 : 0);
-            appendText(`Bot chose to move Token ${chosen + 1}.\n`);
-          } else {
-            appendText('Choose token to move:\n');
-            cur.tokens.forEach((st, idx) => {
-              if (playable[idx]) {
-                if (st === -1) appendText(`  ${idx + 1}. Token ${idx + 1} (Bring out from Base to Start)\n`);
-                else appendText(`  ${idx + 1}. Token ${idx + 1} (Advance from step ${st} to ${st + dice})\n`);
-              }
-            });
-            while (true) {
-              const sel = (await getIntInput('Select token (1-2): ', 1, 2)) - 1;
-              if (playable[sel]) {
-                chosen = sel;
-                break;
-              }
-              appendText(`Token ${sel + 1} cannot be moved! Choose an active token.\n`);
-            }
-          }
-        }
-
-        // Apply move
-        if (cur.tokens[chosen] === -1) {
-          cur.tokens[chosen] = 0;
-          appendText(`🌟 Token ${chosen + 1} entered the board at Start Cell ${cur.offset}!\n`);
-        } else {
-          cur.tokens[chosen] += dice;
-          const newSt = cur.tokens[chosen];
-          if (newSt === TOTAL_STEPS) {
-            appendText(`🎉 Token ${chosen + 1} REACHED HOME! 🏁\n`);
-          } else if (newSt >= TRACK_LEN) {
-            appendText(`Token ${chosen + 1} is in the Home Stretch (${newSt - TRACK_LEN + 1}/4)!\n`);
-          } else {
-            const gCell = getGlobalCoord(newSt, cur.offset);
-            appendText(`Token ${chosen + 1} moved to Cell ${gCell}.\n`);
-
-            // Captures
-            players.forEach((other, oIdx) => {
-              if (oIdx !== curIdx) {
-                other.tokens.forEach((ost, otIdx) => {
-                  if (ost >= 0 && ost < TRACK_LEN && getGlobalCoord(ost, other.offset) === gCell) {
-                    appendText(`💥 CAPTURE! ${cur.name}'s Token ${chosen + 1} captured ${other.name}'s Token ${otIdx + 1}! Sent back to Base!\n`);
-                    other.tokens[otIdx] = -1;
-                  }
-                });
-              }
-            });
-          }
-        }
-      }
-
-      if (cur.tokens.every(st => st === TOTAL_STEPS)) {
-        winner = cur;
-        break;
-      }
-
-      if (dice === 6) {
-        appendText('🌟 Rolled a 6! You get an extra roll!\n');
-        await waitForEnter();
-        continue;
-      }
-
-      await waitForEnter();
-      turn++;
-    }
-
-    clearTerm();
-    appendText(printLudoBoard());
-    appendText(`\n🏆🏆🏆 CONGRATULATIONS ${winner.name}! YOU WON THE LUDO GAME! 🏆🏆🏆\n\n`);
-    await waitForEnter();
-  }
-
   // --- MAIN ARCADE LOOP ---
   async function initArcade() {
     clearTerm();
     while (true) {
       clearTerm();
       appendText('====================================================\n');
-      appendText('             3-IN-1 RETRO GAME SUITE (C)            \n');
+      appendText('             2-IN-1 RETRO GAME SUITE (C)            \n');
       appendText('====================================================\n');
       appendText(' Welcome to the classic games console arcade in C!\n');
       appendText('----------------------------------------------------\n');
       appendText(' Please choose a game to play:\n\n');
       appendText('  1. Tic-Tac-Toe (X & O Game)\n');
       appendText('  2. Snake and Ladder\n');
-      appendText('  3. Ludo (Mini Ludo)\n');
-      appendText('  4. Exit\n\n');
+      appendText('  3. Exit\n\n');
       appendText('----------------------------------------------------\n');
 
-      const choice = await getIntInput(' Enter your choice (1-4): ', 1, 4);
+      const choice = await getIntInput(' Enter your choice (1-3): ', 1, 3);
 
       if (choice === 1) await runTicTacToe();
       else if (choice === 2) await runSnakeAndLadder();
-      else if (choice === 3) await runLudo();
-      else if (choice === 4) {
+      else if (choice === 3) {
         clearTerm();
         appendText('\nThanks for playing! Goodbye!\n\n');
         await waitForEnter();

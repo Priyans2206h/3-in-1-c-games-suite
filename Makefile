@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -std=c99 -O2
 TARGET = game_suite
 
-SRCS = main.c common.c tictactoe.c snakeladder.c ludo.c
+SRCS = main.c common.c tictactoe.c snakeladder.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(TARGET)
