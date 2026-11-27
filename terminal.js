@@ -356,90 +356,27 @@
     await waitForEnter();
   }
 
-  // --- NUMBER GUESSING GAME ENGINE ---
-  async function runNumberGuessing() {
-    let playAgain = 1;
-
-    while (playAgain === 1) {
-      clearTerm();
-      appendText('=========================================\n');
-      appendText('   NUMBER GUESSING GAME (C MINI PROJECT) \n');
-      appendText('=========================================\n\n');
-
-      appendText('Select Difficulty Level:\n');
-      appendText('1. Easy   (1 to 50  - 10 Tries)\n');
-      appendText('2. Medium (1 to 100 - 7 Tries)\n');
-      appendText('3. Hard   (1 to 200 - 5 Tries)\n\n');
-
-      const choice = await getIntInput('Enter your choice (1-3): ', 1, 3);
-      let maxRange = 100;
-      let maxTries = 7;
-
-      if (choice === 1) {
-        maxRange = 50;
-        maxTries = 10;
-      } else if (choice === 3) {
-        maxRange = 200;
-        maxTries = 5;
-      } else {
-        maxRange = 100;
-        maxTries = 7;
-      }
-
-      const secretNumber = Math.floor(Math.random() * maxRange) + 1;
-      let attempts = 0;
-
-      appendText(`\nI have chosen a secret number between 1 and ${maxRange}.\n`);
-      appendText(`You have ${maxTries} attempts to guess it!\n`);
-
-      while (attempts < maxTries) {
-        const guess = await getIntInput(`\nAttempt ${attempts + 1}/${maxTries} - Enter your guess (1-${maxRange}): `, 1, maxRange);
-        attempts++;
-
-        if (guess === secretNumber) {
-          appendText(`\n🎉 CONGRATULATIONS! You guessed ${secretNumber} in ${attempts} attempts! 🎉\n`);
-          break;
-        } else if (guess < secretNumber) {
-          appendText('>> Too LOW! Try a higher number. ⬆️\n');
-        } else {
-          appendText('>> Too HIGH! Try a lower number. ⬇️\n');
-        }
-
-        if (attempts === maxTries) {
-          appendText(`\n💀 GAME OVER! You ran out of tries. The secret number was ${secretNumber}.\n`);
-        }
-      }
-
-      playAgain = await getIntInput('\nDo you want to play again? (1 = Yes, 0 = No): ', 0, 1);
-    }
-
-    appendText('\nThanks for playing Number Guessing Game!\n');
-    await waitForEnter();
-  }
-
   // --- MAIN ARCADE LOOP ---
   async function initArcade() {
     clearTerm();
     while (true) {
       clearTerm();
       appendText('====================================================\n');
-      appendText('             3-IN-1 RETRO GAME SUITE (C)            \n');
+      appendText('             2-IN-1 RETRO GAME SUITE (C)            \n');
       appendText('====================================================\n');
       appendText(' Welcome to the classic games console arcade in C!\n');
       appendText('----------------------------------------------------\n');
       appendText(' Please choose a game to play:\n\n');
       appendText('  1. Tic-Tac-Toe (X & O Game)\n');
       appendText('  2. Snake and Ladder\n');
-      appendText('  3. Number Guessing Game\n');
-      appendText('  4. Exit\n\n');
+      appendText('  3. Exit\n\n');
       appendText('----------------------------------------------------\n');
 
-      const choice = await getIntInput(' Enter your choice (1-4): ', 1, 4);
+      const choice = await getIntInput(' Enter your choice (1-3): ', 1, 3);
 
       if (choice === 1) await runTicTacToe();
       else if (choice === 2) await runSnakeAndLadder();
-      else if (choice === 3) await runNumberGuessing();
-      else if (choice === 4) {
+      else if (choice === 3) {
         clearTerm();
         appendText('\nThanks for playing! Goodbye!\n\n');
         await waitForEnter();
