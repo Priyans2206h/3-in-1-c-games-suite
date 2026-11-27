@@ -1,10 +1,11 @@
 #include "common.h"
 #include "tictactoe.h"
 #include "snakeladder.h"
+#include "guessnumber.h"
 
 static void print_banner(void) {
     printf(COLOR_CYAN "====================================================\n" COLOR_RESET);
-    printf(COLOR_BOLD COLOR_GREEN "             2-IN-1 RETRO GAME SUITE (C)            \n" COLOR_RESET);
+    printf(COLOR_BOLD COLOR_GREEN "             3-IN-1 RETRO GAME SUITE (C)            \n" COLOR_RESET);
     printf(COLOR_CYAN "====================================================\n" COLOR_RESET);
     printf(" Welcome to the classic games console arcade in C!\n");
     printf(COLOR_CYAN "----------------------------------------------------\n" COLOR_RESET);
@@ -20,10 +21,11 @@ int main(void) {
         printf(" Please choose a game to play:\n\n");
         printf("  " COLOR_BOLD "1." COLOR_RESET " Tic-Tac-Toe (X & O Game)\n");
         printf("  " COLOR_BOLD "2." COLOR_RESET " Snake and Ladder\n");
-        printf("  " COLOR_BOLD "3." COLOR_RESET " Exit\n\n");
+        printf("  " COLOR_BOLD "3." COLOR_RESET " Number Guessing Game\n");
+        printf("  " COLOR_BOLD "4." COLOR_RESET " Exit\n\n");
         printf(COLOR_CYAN "----------------------------------------------------\n" COLOR_RESET);
 
-        int choice = get_int_input(" Enter your choice (1-3): ", 1, 3);
+        int choice = get_int_input(" Enter your choice (1-4): ", 1, 4);
 
         switch (choice) {
             case 1:
@@ -33,6 +35,9 @@ int main(void) {
                 play_snake_and_ladder();
                 break;
             case 3:
+                play_guess_number();
+                break;
+            case 4:
                 running = 0;
                 printf(COLOR_BOLD COLOR_YELLOW "\nThanks for playing! Goodbye!\n\n" COLOR_RESET);
                 break;
